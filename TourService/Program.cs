@@ -3,6 +3,8 @@ using TourService.Data;
 using TourService.Extensions;
 using TourService.Services;
 using TourService.Services.IServices;
+using AutoMapper;
+using TourService.Profiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,8 +16,6 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 
-//connect to DB
-
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("myconnection"));
@@ -26,9 +26,11 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddScoped<IImage,TourImageService>();
 builder.Services.AddScoped<ITour,ToursService>();
 
-
-//register automapper
-builder.Services.AddAutoMapper(typeof(Program));
+// Configure AutoMapper with manual registration (AutoMapper 13+)
+builder.Services.AddSingleton(new MapperConfiguration(mc =>
+{
+    mc.AddProfile(new ToursProfiles());
+}).CreateMapper());
 
 builder.Services.AddCors(options =>
 {
