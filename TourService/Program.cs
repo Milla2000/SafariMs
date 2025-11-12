@@ -27,8 +27,8 @@ builder.Services.AddScoped<IImage,TourImageService>();
 builder.Services.AddScoped<ITour,ToursService>();
 
 
-//register automapper
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+// Configure AutoMapper (AutoMapper 15+)
+builder.Services.AddAutoMapper(cfg => { }, AppDomain.CurrentDomain.GetAssemblies());
 
 builder.Services.AddCors(options =>
 {

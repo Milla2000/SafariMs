@@ -21,10 +21,11 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("myconnection"));
 });
 
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+// Configure AutoMapper (AutoMapper 15+)
+builder.Services.AddAutoMapper(cfg => { }, AppDomain.CurrentDomain.GetAssemblies());
+
 builder.AddAuth();
 builder.AddSwaggenGenExtension();
-
 
 //dependency injection for the services
 builder.Services.AddScoped<IHotel, HotelService>();
@@ -39,7 +40,6 @@ builder.Services.AddHttpClient("Tours", c => c.BaseAddress = new Uri(builder.Con
 builder.Services.AddHttpClient("Coupons", c => c.BaseAddress = new Uri(builder.Configuration.GetValue<string>("ServiceURl:CouponService")));
 builder.Services.AddHttpClient("Hotels", c => c.BaseAddress = new Uri(builder.Configuration.GetValue<string>("ServiceURl:HotelService")));
 builder.Services.AddHttpClient("Users", c => c.BaseAddress = new Uri(builder.Configuration.GetValue<string>("ServiceURl:UserService")));
-
 
 
 builder.Services.AddCors(options =>

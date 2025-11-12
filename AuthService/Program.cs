@@ -26,8 +26,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
                .AddEntityFrameworkStores<ApplicationDbContext>();
 
-// Add Auto Mapper
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+// Configure AutoMapper (AutoMapper 15+)
+builder.Services.AddAutoMapper(cfg => { }, AppDomain.CurrentDomain.GetAssemblies());
 
 // Our Services
 builder.Services.AddScoped<IUser, UserService>();
@@ -42,7 +42,7 @@ builder.Services.Configure<CloudinarySettings>(builder.Configuration.GetSection(
 
 //if (string.IsNullOrEmpty(serviceBusConnectionString))
 //{
-//    throw new Exception("Service Bus connection string is missing from appsettings.json.");
+//   throw new Exception("Service Bus connection string is missing from appsettings.json.");
 //}
 
 
