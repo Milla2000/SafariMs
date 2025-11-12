@@ -30,7 +30,7 @@ builder.Services.AddScoped<ITour,ToursService>();
 builder.Services.AddSingleton(provider => {
     var config = new MapperConfiguration(mc =>
     {
-        mc.AddProfile(new ToursProfiles());
+        mc.AddProfile<ToursProfiles>();
     });
     return config.CreateMapper();
 });
