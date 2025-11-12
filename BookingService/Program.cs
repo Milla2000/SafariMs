@@ -4,8 +4,6 @@ using BookingService.Services;
 using BookingService.Services.Iservices;
 using Microsoft.EntityFrameworkCore;
 using SafariMessageBus;
-using AutoMapper;
-using BookingService.Profiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,11 +21,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("myconnection"));
 });
 
-// Configure AutoMapper with manual registration (AutoMapper 13+)
-builder.Services.AddSingleton(new MapperConfiguration(mc =>
-{
-    mc.AddProfile(new BookingProfiles());
-}).CreateMapper());
+// Configure AutoMapper (AutoMapper 15+)
+builder.Services.AddAutoMapper(cfg => { }, AppDomain.CurrentDomain.GetAssemblies());
 
 builder.AddAuth();
 builder.AddSwaggenGenExtension();
@@ -45,7 +40,6 @@ builder.Services.AddHttpClient("Tours", c => c.BaseAddress = new Uri(builder.Con
 builder.Services.AddHttpClient("Coupons", c => c.BaseAddress = new Uri(builder.Configuration.GetValue<string>("ServiceURl:CouponService")));
 builder.Services.AddHttpClient("Hotels", c => c.BaseAddress = new Uri(builder.Configuration.GetValue<string>("ServiceURl:HotelService")));
 builder.Services.AddHttpClient("Users", c => c.BaseAddress = new Uri(builder.Configuration.GetValue<string>("ServiceURl:UserService")));
-
 
 
 builder.Services.AddCors(options =>
