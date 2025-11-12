@@ -16,6 +16,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 
+//connect to DB
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("myconnection"));
@@ -26,14 +28,12 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddScoped<IImage,TourImageService>();
 builder.Services.AddScoped<ITour,ToursService>();
 
+
 // Configure AutoMapper with manual registration (AutoMapper 13+)
-builder.Services.AddSingleton(provider => {
-    var config = new MapperConfiguration(cfg =>
-    {
-        mc.AddProfile<ToursProfiles>();
-    });
-    return config.CreateMapper();
-});
+builder.Services.AddSingleton(new MapperConfiguration(mc =>
+{
+    mc.AddProfile(new ToursProfiles());
+}).CreateMapper());
 
 builder.Services.AddCors(options =>
 {
