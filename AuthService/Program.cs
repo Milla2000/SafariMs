@@ -6,8 +6,6 @@ using AuthService.Utilities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Cors; // Import for CORS
 using Microsoft.EntityFrameworkCore;
-using AutoMapper;
-using AuthService.Profiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,13 +27,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
                .AddEntityFrameworkStores<ApplicationDbContext>();
 
 // Add Auto Mapper
-var mapperConfig = new MapperConfiguration(cfg =>
-{
-    cfg.AddMaps(typeof(Program).Assembly);
-});
-IMapper mapper = mapperConfig.CreateMapper();
-builder.Services.AddSingleton(mapper);
-
+builder.Services.AddAutoMapper(typeof(Program));
 // Our Services
 builder.Services.AddScoped<IUser, UserService>();
 builder.Services.AddScoped<IJwt, JwtService>();
