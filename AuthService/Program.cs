@@ -6,6 +6,8 @@ using AuthService.Utilities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Cors; // Import for CORS
 using Microsoft.EntityFrameworkCore;
+using AutoMapper;
+using AuthService.Profiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,7 +29,12 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
                .AddEntityFrameworkStores<ApplicationDbContext>();
 
 // Add Auto Mapper
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+var mapperConfig = new MapperConfiguration(cfg =>
+{
+    cfg.AddMaps(typeof(Program).Assembly);
+});
+IMapper mapper = mapperConfig.CreateMapper();
+builder.Services.AddSingleton(mapper);
 
 // Our Services
 builder.Services.AddScoped<IUser, UserService>();
@@ -42,7 +49,7 @@ builder.Services.Configure<CloudinarySettings>(builder.Configuration.GetSection(
 
 //if (string.IsNullOrEmpty(serviceBusConnectionString))
 //{
-//    throw new Exception("Service Bus connection string is missing from appsettings.json.");
+//   throw new Exception("Service Bus connection string is missing from appsettings.json.");
 //}
 
 

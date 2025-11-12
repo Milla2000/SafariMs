@@ -4,6 +4,8 @@ using BookingService.Services;
 using BookingService.Services.Iservices;
 using Microsoft.EntityFrameworkCore;
 using SafariMessageBus;
+using AutoMapper;
+using BookingService.Profiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,10 +23,14 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("myconnection"));
 });
 
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+// Configure AutoMapper with manual registration (AutoMapper 13+)
+builder.Services.AddSingleton(new MapperConfiguration(mc =>
+{
+    mc.AddProfile(new BookingProfiles());
+}).CreateMapper());
+
 builder.AddAuth();
 builder.AddSwaggenGenExtension();
-
 
 //dependency injection for the services
 builder.Services.AddScoped<IHotel, HotelService>();
