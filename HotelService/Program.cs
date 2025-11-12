@@ -22,7 +22,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.AddAuth();
 builder.AddSwaggenGenExtension();
 
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies()); // If you intend to scan assemblies for profiles, use this overload
+builder.Services.AddAutoMapper(cfg => { }, AppDomain.CurrentDomain.GetAssemblies()); // If you intend to scan assemblies for profiles, use this overload
 // If you want to configure with an action, use: builder.Services.AddAutoMapper(cfg => { /* config */ });
 
 
