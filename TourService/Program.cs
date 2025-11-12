@@ -28,7 +28,7 @@ builder.Services.AddScoped<ITour,ToursService>();
 
 // Configure AutoMapper with manual registration (AutoMapper 13+)
 builder.Services.AddSingleton(provider => {
-    var config = new MapperConfiguration(mc =>
+    var config = new MapperConfiguration(cfg =>
     {
         mc.AddProfile<ToursProfiles>();
     });
