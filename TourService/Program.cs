@@ -27,10 +27,13 @@ builder.Services.AddScoped<IImage,TourImageService>();
 builder.Services.AddScoped<ITour,ToursService>();
 
 // Configure AutoMapper with manual registration (AutoMapper 13+)
-builder.Services.AddSingleton(new MapperConfiguration(mc =>
-{
-    mc.AddProfile(new ToursProfiles());
-}).CreateMapper());
+builder.Services.AddSingleton(provider => {
+    var config = new MapperConfiguration(mc =>
+    {
+        mc.AddProfile(new ToursProfiles());
+    });
+    return config.CreateMapper();
+});
 
 builder.Services.AddCors(options =>
 {
